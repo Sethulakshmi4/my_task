@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/AuthService/guardservice.ts"],
+  "sourcesContent": ["import { Injectable } from '@angular/core';\r\n\r\n@Injectable({\r\n  providedIn: 'root'\r\n})\r\nexport class Guardservice {\r\n  getToken(): string | null {\r\n    return localStorage.getItem('token');\r\n  }\r\n\r\nisTokenValid(): boolean {\r\n  const token = this.getToken();\r\n  if (!token) return false;\r\n  const payload = JSON.parse(atob(token.split('.')[1]));\r\n  return (Math.floor(Date.now() / 1000)) < payload.exp;\r\n}\r\n\r\ngetRole(): string | null {\r\n  const token = this.getToken();\r\n  if (!token) return null;\r\n  const payload = JSON.parse(atob(token.split('.')[1]));\r\n  return payload.role || null;\r\n}\r\n}\r\n"],
+  "mappings": ";;;;;;;;;IAKa;;;;;AALb;AAKO,IAAM,eAAN,MAAMA,cAAY;MACvB,WAAQ;AACN,eAAO,aAAa,QAAQ,OAAO;MACrC;MAEF,eAAY;AACV,cAAM,QAAQ,KAAK,SAAQ;AAC3B,YAAI,CAAC;AAAO,iBAAO;AACnB,cAAM,UAAU,KAAK,MAAM,KAAK,MAAM,MAAM,GAAG,EAAE,CAAC,CAAC,CAAC;AACpD,eAAQ,KAAK,MAAM,KAAK,IAAG,IAAK,GAAI,IAAK,QAAQ;MACnD;MAEA,UAAO;AACL,cAAM,QAAQ,KAAK,SAAQ;AAC3B,YAAI,CAAC;AAAO,iBAAO;AACnB,cAAM,UAAU,KAAK,MAAM,KAAK,MAAM,MAAM,GAAG,EAAE,CAAC,CAAC,CAAC;AACpD,eAAO,QAAQ,QAAQ;MACzB;;AAjBa,mBAAY,WAAA;MAHxB,WAAW;QACV,YAAY;OACb;OACY,YAAY;;;",
+  "names": ["Guardservice"]
+}

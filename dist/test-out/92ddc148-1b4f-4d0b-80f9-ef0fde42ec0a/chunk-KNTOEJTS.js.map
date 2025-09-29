@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/AuthService/authservice.ts"],
+  "sourcesContent": ["import { Injectable } from '@angular/core';\r\nimport { environment } from '../../environments/environment';\r\nimport { HttpClient } from '@angular/common/http';\r\n\r\n@Injectable({\r\n  providedIn: 'root'\r\n})\r\nexport class Authservice {\r\n    \r\n  private apiUrl = environment.apiUrl;\r\n\r\n constructor(private http : HttpClient){\r\n }\r\n\r\n register(regdata: any) {\r\n    return this.http.post<any>(`${this.apiUrl}/Auth/Register`, regdata);\r\n  }\r\n\r\n  login(credentials :any){\r\n    return this.http.post<any>(`${this.apiUrl}/Auth/Login`,credentials);\r\n  }\r\n\r\n}\r\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;IAOa;;;;;AAPb;AACA;AACA;AAKO,IAAM,cAAN,MAAMA,aAAW;MAIH;MAFX,SAAS,YAAY;MAE9B,YAAoB,MAAiB;AAAjB,aAAA,OAAA;MACpB;MAEA,SAAS,SAAY;AAClB,eAAO,KAAK,KAAK,KAAU,GAAG,KAAK,MAAM,kBAAkB,OAAO;MACpE;MAEA,MAAM,aAAgB;AACpB,eAAO,KAAK,KAAK,KAAU,GAAG,KAAK,MAAM,eAAc,WAAW;MACpE;;;;;AAbW,kBAAW,WAAA;MAHvB,WAAW;QACV,YAAY;OACb;OACY,WAAW;;;",
+  "names": ["Authservice"]
+}

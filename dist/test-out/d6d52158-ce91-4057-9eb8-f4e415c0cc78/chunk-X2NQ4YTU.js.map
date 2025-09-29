@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/AdminService/log-service.ts"],
+  "sourcesContent": ["import { Injectable } from '@angular/core';\r\nimport { environment } from '../../environments/environment';\r\nimport { HttpClient } from '@angular/common/http';\r\nimport { Observable } from 'rxjs';\r\n\r\n@Injectable({\r\n  providedIn: 'root'\r\n})\r\nexport class LogService {\r\nprivate apiUrl = environment.apiUrl;\r\n\r\nconstructor(private http: HttpClient) { }\r\n   \r\n getLogsByTaskId(taskId: number) {\r\n    return this.http.get<any[]>(`${this.apiUrl}/log/GetLogsForTask/${taskId}`);\r\n  }\r\n}\r\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;IAQa;;;;;AARb;AACA;AACA;AAMO,IAAM,aAAN,MAAMA,YAAU;MAGH;MAFZ,SAAS,YAAY;MAE7B,YAAoB,MAAgB;AAAhB,aAAA,OAAA;MAAoB;MAEvC,gBAAgB,QAAc;AAC3B,eAAO,KAAK,KAAK,IAAW,GAAG,KAAK,MAAM,uBAAuB,MAAM,EAAE;MAC3E;;;;;AAPW,iBAAU,WAAA;MAHtB,WAAW;QACV,YAAY;OACb;OACY,UAAU;;;",
+  "names": ["LogService"]
+}

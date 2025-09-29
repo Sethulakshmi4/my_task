@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/register-component/register-component.css"],
+  "sourcesContent": [".is-invalid {\r\n  border-color: #dc3545 !important;\r\n  box-shadow: 0 0 5px #dc3545;\r\n}\r\n\r\n.registration-container {\r\n  background: linear-gradient(to right, #000000cc, #0f0f1fcc);\r\n}\r\n\r\n.registration-logo {\r\n  width: 60px;\r\n}\r\n\r\n.registration-card {\r\n  --bs-bg-opacity: 0.75;\r\n  background-color: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;\r\n  color: white;\r\n  border: none;\r\n  border-radius: 1rem;\r\n  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);\r\n}\r\n\r\n.form-control-dark {\r\n  background-color: #212529;\r\n  color: white;\r\n  border-color: #6c757d;\r\n}\r\n\r\n.form-control-dark:focus {\r\n  background-color: #212529;\r\n  color: white;\r\n  border-color: #ffc107;\r\n  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);\r\n}\r\n\r\n.password-toggle-icon {\r\n  right: 30px;\r\n  cursor: pointer;\r\n}"],
+  "mappings": ";AAAA,CAAC;AACC,gBAAc;AACd,cAAY,EAAE,EAAE,IAAI;AACtB;AAEA,CAAC;AACC;AAAA,IAAY;AAAA,MAAgB,GAAG,KAAnB;AAAA,MAA0B,SAA1B;AAAA,MAAqC;AACnD;AAEA,CAAC;AACC,SAAO;AACT;AAEA,CAAC;AACC,mBAAiB;AACjB,oBAAkB,KAAK,IAAI,cAAc,EAAE,IAAI;AAC/C,SAAO;AACP,UAAQ;AACR,iBAAe;AACf,cAAY,EAAE,OAAO,KAAK,KAAK,CAAC,EAAE,CAAC,EAAE,CAAC,EAAE;AAC1C;AAEA,CAAC;AACC,oBAAkB;AAClB,SAAO;AACP,gBAAc;AAChB;AAEA,CANC,iBAMiB;AAChB,oBAAkB;AAClB,SAAO;AACP,gBAAc;AACd,cAAY,EAAE,EAAE,EAAE,QAAQ,KAAK,GAAG,EAAE,GAAG,EAAE,CAAC,EAAE;AAC9C;AAEA,CAAC;AACC,SAAO;AACP,UAAQ;AACV;",
+  "names": []
+}

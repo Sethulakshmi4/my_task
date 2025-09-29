@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/AdminService/requestservice.spec.ts"],
+  "sourcesContent": ["import { provideHttpClient } from '@angular/common/http';\r\nimport { provideHttpClientTesting } from '@angular/common/http/testing';\r\nimport { provideZonelessChangeDetection } from '@angular/core';\r\nimport { TestBed } from '@angular/core/testing';\r\n\r\nimport { Requestservice } from './requestservice';\r\n\r\ndescribe('Requestservice', () => {\r\n  let service: Requestservice;\r\n\r\n  beforeEach(() => {\r\n    TestBed.configureTestingModule({\r\n      providers: [\r\n        provideZonelessChangeDetection(),\r\n        provideHttpClient(),\r\n        provideHttpClientTesting(),\r\n      ]\r\n    });\r\n    service = TestBed.inject(Requestservice);\r\n  });\r\n\r\n  it('should be created', () => {\r\n    expect(service).toBeTruthy();\r\n  });\r\n});\r\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;;;;;;AAAA;AACA;AACA;AACAA;AAEA;AAEA,SAAS,kBAAkB,MAAK;AAC9B,MAAI;AAEJ,aAAW,MAAK;AACd,YAAQ,uBAAuB;MAC7B,WAAW;QACT,+BAA8B;QAC9B,kBAAiB;QACjB,yBAAwB;;KAE3B;AACD,cAAU,QAAQ,OAAO,cAAc;EACzC,CAAC;AAED,KAAG,qBAAqB,MAAK;AAC3B,WAAO,OAAO,EAAE,WAAU;EAC5B,CAAC;AACH,CAAC;",
+  "names": ["init_testing"]
+}

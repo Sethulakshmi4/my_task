@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/AdminService/dashboardservice.ts"],
+  "sourcesContent": ["import { Injectable } from '@angular/core';\r\nimport { environment } from '../../environments/environment';\r\nimport { Observable } from 'rxjs';\r\nimport { HttpClient } from '@angular/common/http';\r\n\r\n@Injectable({\r\n  providedIn: 'root'\r\n})\r\nexport class Dashboardservice {\r\n\r\n  private apiUrl = environment.apiUrl;\r\n\r\n  constructor(private http: HttpClient) { }\r\n\r\n  getDashboardStats(): Observable<any> {\r\n    return this.http.get<any>(`${this.apiUrl}/master/DashboardStats`);\r\n  }\r\n}\r\n"],
+  "mappings": ";;;;;;;;;;;;;;;;;IAQa;;;;;AARb;AACA;AAEA;AAKO,IAAM,mBAAN,MAAMA,kBAAgB;MAIP;MAFZ,SAAS,YAAY;MAE7B,YAAoB,MAAgB;AAAhB,aAAA,OAAA;MAAoB;MAExC,oBAAiB;AACf,eAAO,KAAK,KAAK,IAAS,GAAG,KAAK,MAAM,wBAAwB;MAClE;;;;;AARW,uBAAgB,WAAA;MAH5B,WAAW;QACV,YAAY;OACb;OACY,gBAAgB;;;",
+  "names": ["Dashboardservice"]
+}

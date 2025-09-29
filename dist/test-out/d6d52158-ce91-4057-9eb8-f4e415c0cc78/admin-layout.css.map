@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": ["src/app/admin/admin-layout/admin-layout.css"],
+  "sourcesContent": [".nav-link.active {\r\n  background-color: #0d6efd; \r\n  color: white !important;\r\n  border-radius: 5px;\r\n  padding-left: 10px; \r\n}"],
+  "mappings": ";AAAA,CAAC,QAAQ,CAAC;AACR,oBAAkB;AAClB,SAAO;AACP,iBAAe;AACf,gBAAc;AAChB;",
+  "names": []
+}
