@@ -1,0 +1,197 @@
+<div class="container my-4 text-white" id="task-container">
+  <div class="d-flex justify-content-between align-items-center mb-3" id="task-header">
+    <h3 class="fw-bold" id="task-title">Tasks</h3>
+    <button class="btn btn-warning" id="toggle-task-form-btn" (click)="toggleForm()">
+      {{ toggleButtonText() }}
+    </button>
+  </div>
+
+  <!-- Task Form (Create / Edit) -->
+  @if (showForm) {
+  <div class="card bg-dark text-white shadow-sm p-4 mb-4 rounded-4 border-0" id="task-form-card">
+    <form [formGroup]="taskForm" (ngSubmit)="submitTask()" id="task-form">
+
+      <!-- Task Number -->
+      <div class="mb-3" id="task-number-field">
+        <label class="form-label" for="taskNumber">Task Number</label>
+        <input id="taskNumber" type="text" class="form-control" formControlName="taskNumber"
+          placeholder="Enter task number" (input)="onTaskNumberInput($event)"
+          [class.is-invalid]="( f['taskNumber'].invalid) && (f['taskNumber'].touched || f['taskNumber'].dirty || submitted)"
+          [readonly]="isEditMode" />
+        <small class="text-white" id="taskNumber-counter">
+          {{ taskForm.get('taskNumber')?.value?.length || 0 }}/8 characters
+        </small>
+      </div>
+
+      <!-- Title -->
+      <div class="mb-3" id="task-title-field">
+        <label class="form-label" for="title">Title</label>
+        <input id="title" type="text" class="form-control" formControlName="title"
+          [class.is-invalid]="( f['title'].invalid) && (f['title'].touched || f['title'].dirty || submitted)"
+          placeholder="Enter task title" (input)="onInputMaxLength($event, 60)" />
+        <small class="text-white" id="title-counter">
+          {{ taskForm.get('title')?.value?.length || 0 }}/60 characters
+        </small>
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3" id="task-description-field">
+        <label class="form-label" for="description">Description</label>
+        <textarea class="form-control" id="description" formControlName="description" placeholder="Enter description"
+          [class.is-invalid]="( f['description'].invalid) && (f['description'].touched || f['description'].dirty || submitted)"
+          (input)="onInputMaxLength($event, 1000)"></textarea>
+        <small class="text-white" id="description-counter">
+          {{ taskForm.get('description')?.value?.length || 0 }}/1000 characters
+        </small>
+      </div>
+
+      <!-- Estimated Time Picker -->
+      <div class="mb-3" id="task-estimated-time-field">
+        <label class="form-label">Estimated Time</label>
+        <div class="d-flex gap-2 align-items-center">
+          <!-- Hours Dropdown -->
+          <select class="form-select w-auto" id="task-hours" formControlName="hoursControl" (change)="onHoursChange()">
+            @for (hour of hours; track hour) {
+            <option [value]="hour">{{ hour }} h</option>
+            }
+          </select>
+
+          <!-- Minutes Dropdown -->
+          <select class="form-select w-auto" id="task-minutes" formControlName="minutesControl"
+            (change)="updateDecimalFromDropdown()">
+            @for (minute of minutes; track minute) {
+            <option [value]="minute">{{ minute }} m</option>
+            }
+          </select>
+
+          <!-- Display Selected Time -->
+          <input type="text" class="form-control w-auto" id="task-time-display" [value]="getDisplayTime()" readonly>
+        </div>
+      </div>
+
+      <!-- Status Dropdown -->
+      <div class="mb-3" id="task-status-field">
+        <label class="form-label" for="taskStatus">Status</label>
+        <div class="dropdown-wrapper position-relative">
+          <select class="form-control" id="taskStatus" formControlName="statusId">
+            @for (status of editableStatuses; track status.statusId) {
+            <option [ngValue]="status.statusId">{{ status.statusName }}</option>
+            }
+          </select>
+          <i class="bi bi-caret-down-fill dropdown-icon"></i>
+        </div>
+      </div>
+
+      <!-- Priority Dropdown -->
+      <div class="mb-3" id="task-priority-field">
+        <label class="form-label" for="taskPriority">Priority</label>
+        <div class="dropdown-wrapper position-relative">
+          <select class="form-control" id="taskPriority" formControlName="priorityId">
+            @for (priority of priorities; track priority.priorityId) {
+            <option [ngValue]="priority.priorityId">{{ priority.priorityName }}</option>
+            }
+          </select>
+          <i class="bi bi-caret-down-fill dropdown-icon"></i>
+        </div>
+      </div>
+
+      <!-- Project Dropdown -->
+      <div class="mb-3" id="task-project-field">
+        <label class="form-label" for="taskProject">Project</label>
+        <div class="dropdown-wrapper position-relative">
+          <select class="form-control" id="taskProject" formControlName="projectId">
+            @for (project of projects; track project.projectId) {
+            <option [ngValue]="project.projectId">{{ project.name }}</option>
+            }
+          </select>
+          <i class="bi bi-caret-down-fill dropdown-icon"></i>
+        </div>
+      </div>
+
+      <!-- Assigned User Dropdown -->
+      <div class="mb-3" id="task-assigned-user-field">
+        <label class="form-label" for="assignedUser">Assigned User</label>
+        <div class="dropdown-wrapper position-relative">
+          <select class="form-control" id="assignedUser" formControlName="assignedUserId">
+            @for (user of users; track user.userProfileId) {
+            <option [ngValue]="user.userProfileId">{{ user.userName }}</option>
+            }
+          </select>
+          <i class="bi bi-caret-down-fill dropdown-icon"></i>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <button type="submit" id="task-submit-btn" class="btn btn-success" [disabled]="isEditMode && !taskForm.dirty">
+        {{ isEditMode ? 'Update Task' : 'Create Task' }}
+      </button>
+    </form>
+  </div>
+  }
+
+  <!-- Search Box -->
+  <app-search-box id="task-search-box" placeholder="Search task by title, User and Project..."
+    (search)="onTaskSearch($event)" (reset)="onTaskReset()">
+  </app-search-box>
+
+  <!-- Task Table -->
+  <div class="table-responsive" id="task-table-wrapper">
+    <table class="table table-dark table-hover table-sm align-middle shadow-sm small" id="task-table">
+      <thead class="table-secondary text-dark">
+        <tr>
+          <th>Task No.</th>
+          <th>Title</th>
+          <th>Description</th>
+          <th>Estimate Time</th>
+          <th>Status</th>
+          <th>Priority</th>
+          <th>Project</th>
+          <th>Assigned User</th>
+          <th>Assigned Date</th>
+          <th>Completed</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+      <tbody class="fs-6" id="task-table-body">
+        @for (task of tasks; track task.taskId; let i = $index) {
+        <tr id="task-row">
+          <td id="task-no">{{ task.taskNumber }}</td>
+          <td class="truncate-text" id="task-title" [title]="task.title">{{ task.title }}</td>
+          <td class="truncate-text" id="task-desc" [title]="task.description">{{ task.description }}</td>
+          <td id="task-time">{{ task.estimatedTime }} hrs</td>
+          <td id="task-status">{{ task.statusName }}</td>
+          <td id="task-priority">{{ task.priorityName }}</td>
+          <td id="task-project">{{ task.projectName }}</td>
+          <td id="task-user">{{ task.assignedUserName }}</td>
+          <td id="task-assigned-date">{{ task.assignedDate | date: 'mediumDate' }}</td>
+          <td id="task-completion-date">{{ task.completiontime | date: 'mediumDate' }}</td>
+          <td id="task-actions">
+            <button class="btn btn-xs btn-outline-primary me-1" id="edit-btn" (click)="editTask(task)"
+              [disabled]="task.statusId === 3 ">
+              <i class="bi bi-pencil-square" data-bs-toggle="tooltip" title="Edit Task"></i>
+            </button>
+            <button class="btn btn-xs btn-outline-danger me-1" id="delete-btn"
+              (click)="deleteTask(task.taskId)" [disabled]="task.statusId === 3 || task.statusId === 2">
+              <i class="bi bi-trash3-fill" data-bs-toggle="tooltip" title="Delete Task"></i>
+            </button>
+            <button class="btn btn-xs btn-outline-info me-1" id="view-btn"
+              (click)="viewLogs(task.taskId)">
+              <i class="bi bi-eye-fill" data-bs-toggle="tooltip" title="View Task"></i>
+            </button>
+          </td>
+        </tr>
+        }
+      </tbody>
+    </table>
+
+    <div class="d-flex justify-content-between align-items-center my-3" id="task-pagination">
+      <button class="btn btn-secondary" id="task-prev-btn" (click)="prevPage()" [disabled]="currentPage === 1">
+        Previous
+      </button>
+      <span id="task-page-indicator">Page {{ currentPage }}</span>
+      <button class="btn btn-secondary" id="task-next-btn" (click)="nextPage()" [disabled]="tasks.length < pageSize">
+        Next
+      </button>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,39 @@
+.table td {
+  font-size: 0.85rem;  
+}
+.table th {
+  font-size: 0.9rem;   
+}
+
+.btn-xs {
+  padding: 0.15rem 0.4rem;
+  font-size: 0.75rem;
+  border-radius: 0.2rem;
+}
+
+.truncate-text {
+    max-width: 150px; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .is-invalid {
+    border: 1px solid red !important;
+    box-shadow: 0 0 5px red;
+  }
+
+  
+.dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none; /* icon won't block clicks */
+  color: rgb(19, 18, 18);         
+}
+

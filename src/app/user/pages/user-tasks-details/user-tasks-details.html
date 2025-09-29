@@ -1,0 +1,162 @@
+<div class="container my-3" id="task-detail-container">
+
+  @if (task(); as t) {
+  <div class="card bg-dark shadow-sm rounded-4" id="task-card">
+    <div class="card-header bg-white text-dark fw-bold fs-6 rounded-top-4" id="task-card-header">
+      Task Details - {{ t.taskNumber }}
+    </div>
+    <div class="detail-box text-white" id="task-card-body">
+
+      <!-- Title & Project -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <span class="text-white">Title :</span>
+          <span class="ms-1" id="task-title">{{ t.title }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="text-white">Project :</span>
+          <span class="ms-1" id="task-project">{{ t.projectName }}</span>
+        </div>
+      </div>
+
+      <!-- Assigned Info -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <span class="text-white">Assigned Date:</span>
+          <span class="ms-1" id="task-assigned-date">{{ t.assignedDate | date:'mediumDate' }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="text-white">Completion Time :</span>
+          <span class="ms-1" id="task-completion-time">{{ t.completiontime | date:'medium' }}</span>
+        </div>
+      </div>
+
+      <!-- Current Status & Priority -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <span class="text-white">Current Status :</span>
+          <span class="status-badge fw-bold" id="task-status" [ngClass]="{
+                'text-success': t.statusId === 3,
+                'text-info': t.statusId === 2,
+                'text-warning': t.statusId === 1
+              }">{{ t.statusName }}</span>
+        </div>
+        <div class="col-md-6">
+          <span class="text-white">Priority :</span>
+          <span class="priority-badge fw-bold " id="task-priority" [ngClass]="{
+                'text-danger': t.priorityId === 3,
+                'text-warning': t.priorityId === 2,
+                'text-success': t.priorityId === 1
+              }">{{ t.priorityName }}</span>
+        </div>
+      </div>
+
+      <!-- Estimated & Remaining Time -->
+      <div class="row mb-3">
+        <div class="col-md-6">
+          <span class="text-white">Estimated Time :</span>
+          <span class="ms-1 text-success fw-bold" id="task-estimated-time">{{ t.estimatedTime }} hrs</span>
+        </div>
+        <div class="col-md-6">
+          <span class="text-white">Remaining Time :</span>
+          <span class=" text-warning fw-bold ms-1" id="task-remaining-time">{{ remainingTime() }} hrs</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <div class="row mb-3">
+        <div class="col-12">
+          <span class="text-white">Description :</span>
+          <span class="ms-1" id="task-description">{{ t.description }}</span>
+        </div>
+      </div>
+
+      <!-- Status Update Dropdown -->
+      <div class="row mt-4">
+        <div class="col-md-6">
+          <label class="form-label text-white" >Update Status</label>
+          <div class="input-group">
+            <select class="form-select bg-dark text-white border-secondary" id="update-status"
+                    [(ngModel)]="selectedStatusId">
+              @for (s of statuses(); track s.statusId) {
+              <option [ngValue]="s.statusId" id="status-option">
+                {{ s.statusName }}
+              </option>
+              }
+            </select>
+            <button class="btn btn-warning" id="status-update-btn" (click)="updateStatus()">
+              Confirm
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  }
+
+</div>
+
+<!-- Time Log Section -->
+<div class="card bg-dark shadow-sm rounded-4 mt-4" id="time-log-card">
+  <div class="card-header bg-black text-white fw-bold fs-6 rounded-top-4" id="time-log-card-header">
+    Time Logs
+  </div>
+  <div class="card-body text-white" id="time-log-card-body">
+
+    <!-- Add New Log -->
+    <div class="row g-2 align-items-center mb-3">
+      <div class="col-md-3">
+        <input type="number" step="0.25" min="0.25" class="form-control bg-white text-dark border-secondary"
+               id="new-log-hours" [(ngModel)]="newLogHours" placeholder="Hours spent" />
+      </div>
+      <div class="col-md-5">
+        <input type="text" class="form-control bg-white text-dark border-secondary" id="new-log-notes"
+               [(ngModel)]="newLogNotes" placeholder="Notes" (input)="onNewLogNotesInput($event)" maxlength="300" />
+
+        @if (newLogNotes.length === 300) {
+        <small class="text-danger" id="new-log-warning">
+          Notes cannot exceed 300 characters.
+        </small>
+        }
+      </div>
+      <div class="col-md-4 d-grid">
+        <button class="btn btn-warning" id="add-log-btn" (click)="addTimeLog()">Add Log</button>
+      </div>
+    </div>
+
+    <!-- Logs List -->
+    @if (timeLogs().length > 0) {
+    <table class="table table-dark table-bordered table-sm text-center align-middle" id="time-log-table">
+      <thead class="table-secondary text-dark">
+        <tr>
+          <th id="th-log-hours">Hours</th>
+          <th id="th-log-date">Date</th>
+          <th id="th-log-notes">Notes</th>
+          <th id="th-log-user">User</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (log of timeLogs(); track log.timeLogId) {
+        <tr id="log-row-{{log.timeLogId}}">
+          <td id="log-hours-{{log.timeLogId}}">{{ log.hoursSpent }}</td>
+          <td id="log-date-{{log.timeLogId}}">{{ log.entryDate | date:'medium' }}</td>
+          <td id="log-notes-{{log.timeLogId}}">{{ log.notes || '-' }}</td>
+          <td id="log-user-{{log.timeLogId}}">{{ log.fullName }}</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    } @else {
+    <p class="text-secondary mb-0" id="no-logs-msg">No time logs yet.</p>
+    }
+
+  </div>
+</div>
+
+<!-- Loading Message -->
+<div class="container my-4 text-center text-secondary" id="loading-msg">
+  @if (!task()) {
+  Loading task details...
+  }
+</div>

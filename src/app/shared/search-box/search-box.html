@@ -1,0 +1,18 @@
+<div class="mb-3 d-flex align-items-center">
+    <input type="text"
+           class="form-control w-25 rounded-pill me-2"
+           [placeholder]="placeholder"
+           [formControl]="searchControl" />
+  
+    <button class="btn btn-primary rounded-pill search-bar"
+            type="button"
+            (click)="onSearchClick()">
+       Search
+    </button>
+    <button class="btn ms-2 btn-danger rounded-pill reset-bar"
+            type="button"
+            (click)="onResetClick()">
+      Reset
+    </button>
+    
+  </div>

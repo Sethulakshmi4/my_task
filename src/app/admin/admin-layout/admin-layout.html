@@ -1,0 +1,69 @@
+<div id="layout-wrapper" class="d-flex flex-column min-vh-100 bg-dark text-white">
+  <!-- Header -->
+  <header id="header" class="d-flex justify-content-between align-items-center p-3 border-bottom border-success bg-dark">
+    <div id="logo-section" class="d-flex align-items-center">
+      <img id="logo-img" src="assets/LOGO.png" alt="Logo" class="logo-img">
+      <h4 id="app-title" class="text-white mb-0 ms-2">Task Tracker</h4>
+    </div>
+
+    <!-- Profile Dropdown -->
+    <div id="profile-dropdown" class="dropdown">
+      <button 
+        id="profile-dropdown-btn"
+        class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center"
+        type="button"
+        data-bs-toggle="dropdown">
+        <i class="bi bi-person-circle fs-5 me-2"></i>
+        <span id="profile-name">{{ userName }} Profile</span>
+      </button>
+      <ul id="profile-dropdown-menu" class="dropdown-menu dropdown-menu-end bg-dark text-white shadow">
+        <li id="profile-username" class="dropdown-item text-white">
+          <strong>User:</strong> {{ userName }}
+        </li>
+        <li id="profile-email" class="dropdown-item text-white">
+          <strong>Email:</strong> {{ email }}
+        </li>
+        <li id="profile-date" class="dropdown-item text-white">
+          <strong>Date:</strong> {{ date | date :'dd/MM/yyyy' }}
+        </li>
+        <li><hr class="dropdown-divider border-secondary"></li>
+        <li>
+          <button id="logout-btn" class="dropdown-item text-danger" (click)="logout()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <div id="content-wrapper" class="d-flex flex-grow-1">
+    <!-- Sidebar -->
+    <nav id="sidebar" class="sidebar bg p-3 border-end border-secondary">
+      <ul id="sidebar-nav" class="nav flex-column">
+        <li id="nav-dashboard" class="nav-item mb-2">
+          <a id="link-dashboard" routerLink="/admin/dashboard" routerLinkActive="active" class="nav-link text-white">Dashboard</a>
+        </li>
+        <li id="nav-projects" class="nav-item mb-2">
+          <a id="link-projects" routerLink="/admin/projects" routerLinkActive="active" class="nav-link text-white">Projects</a>
+        </li>
+        <li id="nav-tasks" class="nav-item mb-2">
+          <a id="link-tasks" routerLink="/admin/tasks" routerLinkActive="active" class="nav-link text-white">Tasks</a>
+        </li>
+        <li id="nav-users" class="nav-item mb-2">
+          <a id="link-users" routerLink="/admin/users" routerLinkActive="active" class="nav-link text-white">Users</a>
+        </li>
+        <li id="nav-requests" class="nav-item mb-2">
+          <a id="link-requests" routerLink="/admin/requests" routerLinkActive="active" class="nav-link text-white">Requests</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main id="main-content" class="main-content flex-grow-1 p-4 overflow-auto">
+      <router-outlet></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer id="footer" class="text-center p-1 border-top border-primary bg-dark">
+    <small id="footer-text">&copy; 2025 Task Tracker. All rights reserved.</small>
+  </footer>
+</div>

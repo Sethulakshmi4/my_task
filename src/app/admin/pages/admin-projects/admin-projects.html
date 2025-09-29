@@ -1,0 +1,164 @@
+<div class="container my-4 text-white" id="projects-container">
+  <div class="d-flex justify-content-between align-items-center mb-3" id="projects-header">
+    <h3 class="fw-bold" id="projects-title">Projects</h3>
+    <button class="btn btn-warning" id="toggle-project-form-btn" (click)="toggleForm()">
+      {{ toggleButtonText() }}
+    </button>
+  </div>
+
+  <!-- Project Form (Create / Edit) -->
+  @if (showForm) {
+  <div class="card bg-dark text-white shadow-sm p-4 mb-4 rounded-4 border-0" id="project-form-card">
+    <form [formGroup]="projectFormGroup" (ngSubmit)="submitProject()" id="project-form">
+
+      <!-- Project Name -->
+      <div class="mb-3" id="project-name-group">
+        <label class="form-label" for="project-name">Project Name</label>
+        <input id="project-name" type="text" class="form-control" formControlName="name"
+          [class.is-invalid]="( f['name'].invalid) && (f['name'].touched || f['name'].dirty || submitted )"
+          placeholder="Enter project name" (input)="onInputMaxLength($event, 50)" />
+        <small class="text-white" id="project-name-counter">
+          {{ projectFormGroup.get('name')?.value?.length || 0 }}/50 characters
+        </small>
+        @if (projectFormGroup.get('name')?.invalid && projectFormGroup.get('name')?.touched ||
+        projectFormGroup.get('name')?.dirty) {
+        <div class="text-danger small" id="project-name-errors">
+          @if (projectFormGroup.get('name')?.errors?.['required']) {
+          <div>Project name is required.</div>
+          }
+          @if (projectFormGroup.get('name')?.errors?.['minlength']) {
+          <div>At least 3 characters.</div>
+          }
+          @if (projectFormGroup.get('name')?.errors?.['pattern']) {
+          <div>Only letters, numbers, and spaces allowed.</div>
+          }
+          @if (projectFormGroup.get('name')?.errors?.['zeroNotAllowed']) {
+          <div>Project name cannot be 0.</div>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Description -->
+      <div class="mb-3" id="project-description-group">
+        <label class="form-label" for="project-description">Description</label>
+        <textarea class="form-control" id="project-description" formControlName="description"
+          placeholder="Enter description"
+          [class.is-invalid]="( f['description'].invalid) && (f['description'].touched || f['description'].dirty || submitted)"
+          (input)="onInputMaxLength($event, 1000)"></textarea>
+        <small class="text-white" id="project-description-counter">
+          {{ projectFormGroup.get('description')?.value?.length || 0 }}/1000 characters
+        </small>
+        @if (projectFormGroup.get('description')?.invalid && (projectFormGroup.get('description')?.touched ||
+        projectFormGroup.get('description')?.dirty)) {
+        <div class="text-danger small mt-1" id="project-description-errors">
+          @if (projectFormGroup.get('description')?.errors?.['required']) {
+          <div>Description is required.</div>
+          }
+          @if (projectFormGroup.get('description')?.errors?.['zeroNotAllowed']) {
+          <div>Description cannot be 0.</div>
+          }
+        </div>
+        }
+      </div>
+
+      <!-- Status Dropdown -->
+      <div class="d-flex align-items-end gap-2" id="project-status-actions">
+        @if (isEditMode) {
+        <div class="mb-0 me-2" id="project-status-group">
+          <label class="form-label" for="statusId">Status</label>
+          <div class="dropdown-wrapper position-relative">
+            <select class="form-control" id="statusId" formControlName="statusId">
+              @for (status of availableStatuses; track status.statusId) {
+              <option [value]="status.statusId">
+                {{ status.statusName }}
+              </option>
+              }
+            </select>
+            <i class="bi bi-caret-down-fill dropdown-icon" id="status-dropdown-icon"></i>
+          </div>
+        </div>
+        }
+
+        <!-- Submit -->
+        <button type="submit" id="submit-project-btn" class="btn btn-success mb-0 "
+          [disabled]="isEditMode && !projectFormGroup.dirty">
+          {{ isEditMode ? 'Update Project' : 'Create Project' }}
+        </button>
+      </div>
+    </form>
+  </div>
+  }
+
+  <!-- Search Box -->
+  <app-search-box id="project-search-box" placeholder="Search project by name..." (search)="onProjectSearch($event)"
+    (reset)="onProjectReset()">
+  </app-search-box>
+
+  <!-- Project Table -->
+  <div class="table-responsive" id="projects-table-wrapper">
+    <table class="table table-dark table-hover align-middle shadow-sm" id="projects-table">
+      <thead class="table-secondary text-dark" id="projects-table-header">
+        <tr>
+          <th id="col-slno">Sl.no</th>
+          <th id="col-name">Name</th>
+          <th id="col-description">Description</th>
+          <th id="col-created-on">Created On</th>
+          <th id="col-status">Status</th>
+          <th id="col-actions">Actions</th>
+        </tr>
+      </thead>
+      <tbody id="projects-table-body">
+        @for (project of projects; track project.projectId; let i = $index) {
+        <tr id="project-row-{{ project.projectId }}">
+          <td id="project-slno-{{ project.projectId }}">{{ i + 1 }}</td>
+          <td id="project-name-{{ project.projectId }}" class="truncate-text" [title]="project.name">{{ project.name }}
+          </td>
+          <td id="project-description-{{ project.projectId }}" class="truncate-text" [title]="project.description">{{
+            project.description }}</td>
+          <td id="project-created-{{ project.projectId }}">{{ project.creationDate | date: 'mediumDate' }}</td>
+          <td id="project-status-{{ project.projectId }}">{{ getStatusName(project.statusId) }}</td>
+          <td id="project-actions-{{ project.projectId }}">
+            <!--button-->
+            <button class="btn btn-sm btn-outline-primary me-2" id="edit-project-{{ project.projectId }}"
+              (click)="editProject(project)">
+              <i class="bi bi-pencil-square" data-bs-toggle="tooltip" data-bs-placement="top" title="Edit Project"></i>
+            </button>
+            <button class="btn btn-sm btn-outline-danger" id="delete-project-{{ project.projectId }}"
+              (click)="deleteProject(project.projectId, deleteProjectModal)" [disabled]="project.statusId === 3 || project.statusId === 2">
+              <i class="bi bi-trash3-fill" title="Delete Project"></i>
+            </button>
+          </td>
+        </tr>
+        }
+        @if (projects.length === 0) {
+        <tr id="projects-empty-row">
+          <td colspan="6" class="text-center text-white">No projects available</td>
+        </tr>
+        }
+      </tbody>
+    </table>
+    <div class="d-flex justify-content-between align-items-center my-3" id="pagination-controls">
+      <button class="btn btn-secondary" id="prev-page-btn" (click)="prevPage()"
+        [disabled]="currentPage === 1">Previous</button>
+      <span id="current-page">Page {{ currentPage }}</span>
+      <button class="btn btn-secondary" id="next-page-btn" (click)="nextPage()"
+        [disabled]="projects.length < pageSize">Next</button>
+    </div>
+  </div>
+</div>
+
+<!--modal-->
+<ng-template #deleteProjectModal let-modal>
+  <div class="modal-header bg-dark text-white">
+    <h5 class="modal-title">Confirm Deletion</h5>
+    <button type="button" class="btn-close btn-close-white" aria-label="Close" (click)="modal.dismiss()"></button>
+  </div>
+  <div class="modal-body bg-dark text-white">
+    Are you sure you want to delete this project?
+  </div>
+  <div class="modal-footer bg-dark">
+    <button type="button" class="btn btn-secondary" (click)="modal.dismiss()">Cancel</button>
+    <button type="button" class="btn btn-danger" (click)="confirmDeleteProject(projectToDelete, modal)">Delete</button>
+  </div>
+</ng-template>

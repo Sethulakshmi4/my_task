@@ -1,0 +1,37 @@
+
+
+  /* Logo size */
+.logo-img {
+  width: 25px;
+  height: 25px;
+}
+
+/* Small text (date, username, etc.) */
+.small-text {
+  font-size: 0.85rem;
+  font-weight: 300;
+}
+
+/* Sidebar */
+.sidebar {
+  width: 250px;
+  overflow-y: auto;
+}
+
+/* Active navigation link */
+.nav-link.active {
+  background-color: #145d30;
+  color: white !important;
+  border-radius: 5px;
+  padding-left: 10px;
+}
+
+/* Main content */
+.main-content {
+  background-color: #7d7796; /* Bootstrap bg-secondary */
+}
+
+.dropdown-item:hover {
+  background-color: #2a2a2a;
+  color: #fff;
+}

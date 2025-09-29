@@ -1,0 +1,112 @@
+<div id="task-details-container" class="container my-3">
+  @if (task(); as t) {
+    <div id="task-details-card" class="card bg-dark shadow-sm rounded-4">
+      <div id="task-header" class="card-header bg-black text-white fw-bold fs-6 rounded-top-4">
+        Task Details - {{ t.taskNumber }}
+      </div>
+      <div id="task-body" class="card-body text-white">
+
+        <!-- Title & Project -->
+        <div id="task-title-project-row" class="row mb-3">
+          <div id="task-title" class="col-md-6">
+            <span class="text-secondary">Title :</span>
+            <span id="task-title-value" class="ms-1">{{ t.title }}</span>
+          </div>
+          <div id="task-project" class="col-md-6">
+            <span class="text-secondary">Project :</span>
+            <span id="task-project-value" class="ms-1">{{ t.projectName }}</span>
+          </div>
+        </div>
+
+        <!-- Assigned Info -->
+        <div id="task-assigned-row" class="row mb-3">
+          <div id="task-assigned-date" class="col-md-6">
+            <span class="text-secondary">Assigned Date:</span>
+            <span id="task-assigned-value" class="ms-1">{{ t.assignedDate | date:'mediumDate' }}</span>
+          </div>
+          <div id="task-completion-time" class="col-md-6">
+            <span class="text-white">Completion Time :</span>
+            <span id="task-completion-value" class="ms-1">{{ t.completiontime | date:'medium' }}</span>
+          </div>
+        </div>
+
+        <!-- Current Status & Priority -->
+        <div id="task-status-priority-row" class="row mb-3">
+          <div id="task-status" class="col-md-6">
+            <span class="text-info">Current Status :</span>
+            <span id="task-status-value" class="ms-1"
+              [ngClass]="{
+                'text-success': t.statusId === 3,
+                'text-info': t.statusId === 2,
+                'text-warning': t.statusId === 1
+              }">
+              {{ t.statusName }}
+            </span>
+          </div>
+          <div id="task-priority" class="col-md-6">
+            <span class="text-secondary">Priority :</span>
+            <span id="task-priority-value" class="ms-1"
+              [ngClass]="{
+                'text-danger': t.priorityId === 3,
+                'text-warning': t.priorityId === 2,
+                'text-success': t.priorityId === 1
+              }">
+              {{ t.priorityName }}
+            </span>
+          </div>
+        </div>
+
+        <!-- Estimated & Remaining Time -->
+        <div id="task-time-row" class="row mb-3">
+          <div id="task-estimated-time" class="col-md-6">
+            <span class="text-secondary">Estimated Time :</span>
+            <span id="task-estimated-value" class="ms-1">{{ t.estimatedTime }} hrs</span>
+          </div>
+          <div id="task-remaining-time" class="col-md-6">
+            <span class="text-warning">Remaining Time :</span>
+            <span id="task-remaining-value" class="ms-1">{{ remainingTime }} hrs</span>
+          </div>
+        </div>
+
+        <!-- Description -->
+        <div id="task-description-row" class="row mb-3">
+          <div id="task-description" class="col-12">
+            <span class="text-secondary">Description :</span>
+            <span id="task-description-value" class="ms-1">{{ t.description }}</span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  }
+</div>
+
+<!-- Time Logs -->
+<div id="time-logs-container" class="container my-4 text-white">
+  <h3 id="time-logs-title" class="fw-bold">Time Logs for Task #{{ task()?.taskNumber }}</h3>  
+
+  @if (timeLogs().length > 0) {
+    <table id="time-logs-table" class="table table-dark table-hover mt-3">
+      <thead id="time-logs-header" class="table-secondary text-dark">
+        <tr>
+          <th id="col-hours">Hours Spent</th>
+          <th id="col-notes">Notes</th>
+          <th id="col-entry-date">Entry Date</th>
+          <th id="col-user">User</th>
+        </tr>
+      </thead>
+      <tbody id="time-logs-body">
+        @for (log of timeLogs(); track log) {
+          <tr id="time-log-row-{{ log.entryDate }}">
+            <td id="log-hours-{{ log.entryDate }}">{{ log.hoursSpent }}</td>
+            <td id="log-notes-{{ log.entryDate }}">{{ log.notes || '-' }}</td>
+            <td id="log-date-{{ log.entryDate }}">{{ log.entryDate | date:'short' }}</td>
+            <td id="log-user-{{ log.entryDate }}">{{ log.fullName }}</td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p id="no-logs-msg" class="text-center mt-3">No logs found for this task.</p>
+  }
+</div>

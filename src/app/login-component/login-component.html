@@ -1,0 +1,119 @@
+<div class="min-vh-100 d-flex align-items-center justify-content-center text-white registration-container" id="registration-container">
+  <div class="container" id="registration-inner-container">
+    <div class="row align-items-center justify-content-center g-5" id="registration-row">
+
+      <!-- Left Section: Branding + Highlights -->
+      <div class="col-lg-6" id="branding-section">
+        <div class="text-start text-white" id="branding-inner">
+          <img src="assets/LOGO.png" alt="Logo" class="registration-logo" id="branding-logo">
+          <h1 class="display-5 fw-bold mt-3 text-white" id="branding-title">Welcome to Task Tracker</h1>
+          <p class="lead fst-italic text-white" id="branding-subtitle">Stay productive, stay organized.</p>
+
+          <ul class="list-unstyled mt-4 text-white" id="branding-features">
+            <li class="mb-3 d-flex align-items-start" id="feature-task-management">
+              <i class="bi bi-check2-square text-warning me-3 fs-4" id="feature-task-icon"></i>
+              <div>
+                <strong class="text-white" id="feature-task-title">Task Management</strong><br>
+                <span class="text-white" id="feature-task-desc">Track your daily tasks and projects with ease.</span>
+              </div>
+            </li>
+            <li class="mb-3 d-flex align-items-start" id="feature-secure-login">
+              <i class="bi bi-shield-lock-fill text-warning me-3 fs-4" id="feature-lock-icon"></i>
+              <div>
+                <strong class="text-white" id="feature-lock-title">Secure Login</strong><br>
+                <span class="text-white" id="feature-lock-desc">Your tasks and data are always safe with us.</span>
+              </div>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right Section: Login Card -->
+      <div class="col-lg-5" id="login-section">
+        <div class="card shadow border-0 rounded-4 p-4 registration-card" id="login-card">
+          <div class="text-center mb-4" id="login-header">
+            <h3 class="fw-bold text-white" id="login-title">Login to Task Tracker</h3>
+            <p class="small text-white" id="login-subtitle">Manage your tasks, projects, and deadlines</p>
+          </div>
+
+          <form [formGroup]="loginForm" (ngSubmit)="login()" id="login-form">
+
+            <!-- Email Field -->
+            <div class="mb-3" id="email-container">
+              <label class="form-label text-white" for="email" id="email-label">Email</label>
+              <input id="email" type="email" formControlName="email" class="form-control form-control-dark"
+                [class.is-invalid]="(submitted || f['email'].dirty) && f['email'].invalid"
+                placeholder="Enter your email">
+
+              @if ((submitted || f['email'].dirty) && f['email'].invalid) {
+              <div class="text-danger small mt-1" id="email-error">
+                @if (f['email'].errors?.['required']) {
+                <div>Email is required.</div>
+                }
+                @if (f['email'].errors?.['email']) {
+                <div>Enter a valid email address.</div>
+                }
+              </div>
+              }
+            </div>
+
+            <!-- Password Field -->
+            <div class="mb-3" id="password-container">
+              <label class="form-label text-white" for="password" id="password-label">Password</label>
+              <div class="position-relative" id="password-wrapper">
+                <input id="password" [type]="showPwd ? 'text' : 'password'" formControlName="password"
+                  class="form-control form-control-dark pe-5" placeholder="Enter your password"
+                  [class.is-invalid]="(submitted || f['password'].dirty || f['password'].touched) && f['password'].invalid">
+                <i class="bi position-absolute top-50 translate-middle-y password-toggle-icon" id="password-toggle"
+                  [class.bi-eye-slash]="showPwd" [class.bi-eye]="!showPwd" (click)="showPwd = !showPwd"></i>
+              </div>
+
+              @if ((submitted || f['password'].dirty) && f['password'].invalid) {
+              <div class="text-danger small mt-1" id="password-error">
+                @if (f['password'].errors?.['required']) {
+                <div>Password is required.</div>
+                }
+                @if (f['password'].errors?.['pattern']) {
+                <div>Enter a valid Password.</div>
+                }
+                @if (f['password'].errors?.['minlength']) {
+                <div>Minimum 6 characters required.</div>
+                }
+                @if (f['password'].errors?.['maxlength']) {
+                <div>Maximum 15 characters allowed.</div>
+                }
+              </div>
+              }
+            </div>
+
+            <!-- Error Message -->
+            @if (errorMessage) {
+            <div class="alert alert-danger py-2" id="login-error-message">
+              {{ errorMessage }}
+            </div>
+            }
+
+            <!-- Submit Button -->
+            <button type="submit" class="btn btn-warning w-100 fw-semibold" [disabled]="loginInProgress" id="login-submit-btn">
+              @if (!loginInProgress) {
+              Login
+              }
+              @if (loginInProgress) {
+              <span class="spinner-border spinner-border-sm me-2"></span>
+              Logging in...
+              }
+            </button>
+
+          </form>
+
+          <div class="text-center mt-4" id="login-footer">
+            <small>Don't have an account?
+              <a routerLink="/register" class="text-warning text-decoration-none" id="login-register-link">Register here</a>
+            </small>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>

@@ -1,0 +1,27 @@
+<div id="dashboard-container" class="container my-4 text-white">
+  <!-- Welcome Section -->
+  <div class="mb-4"  id="welcome-section">
+    <h2 class="fw-bold text-white" id="welcome-title">Welcome, {{ userName }}</h2>
+    <p class="text-secondary" id="welcome-title">Here's a summary of your task status.</p>
+  </div>
+
+  <!-- Summary Cards -->
+  <div class="row g-4 mb-4" id="summary-cards">
+    @for (card of [
+      { title: 'New Tasks', value: newTasks, color: 'text-warning', icon: 'bi-plus-circle' },
+      { title: 'In Progress', value: inProgress, color: 'text-info', icon: 'bi-hourglass-split' },
+      { title: 'Completed', value: completed, color: 'text-success', icon: 'bi-check-circle' },
+      { title: 'Total Tasks', value: total, color: 'text-primary', icon: 'bi-list-task' }
+    ]; track card.title) {
+      <div class="col-md-3">
+        <div class="card shadow-sm border-0 bg-dark text-white rounded-4">
+          <div class="card-body text-center">
+            <i class="bi {{ card.icon }} fs-2 {{ card.color }}"></i>
+            <h6 class="card-title fw-bold mt-2 {{ card.color }}">{{ card.title }}</h6>
+            <h2 class="card-text fw-semibold">{{ card.value }}</h2>
+          </div>
+        </div>
+      </div>
+    }
+  </div>
+</div>

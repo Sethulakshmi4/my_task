@@ -1,0 +1,39 @@
+.is-invalid {
+  border-color: #dc3545 !important;
+  box-shadow: 0 0 5px #dc3545;
+}
+
+.registration-container {
+  background: linear-gradient(to right, #000000cc, #0f0f1fcc);
+}
+
+.registration-logo {
+  width: 60px;
+}
+
+.registration-card {
+  --bs-bg-opacity: 0.75;
+  background-color: rgba(var(--bs-dark-rgb), var(--bs-bg-opacity)) !important;
+  color: white;
+  border: none;
+  border-radius: 1rem;
+  box-shadow: 0 0.5rem 1rem rgba(0, 0, 0, 0.15);
+}
+
+.form-control-dark {
+  background-color: #212529;
+  color: white;
+  border-color: #6c757d;
+}
+
+.form-control-dark:focus {
+  background-color: #212529;
+  color: white;
+  border-color: #ffc107;
+  box-shadow: 0 0 0 0.25rem rgba(255, 193, 7, 0.25);
+}
+
+.password-toggle-icon {
+  right: 30px;
+  cursor: pointer;
+}

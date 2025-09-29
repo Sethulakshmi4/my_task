@@ -1,0 +1,31 @@
+
+.truncate-text {
+    max-width: 150px; 
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .is-invalid {
+    border: 1px solid red !important;
+    box-shadow: 0 0 5px red;
+  }
+
+.dropdown-wrapper {
+  position: relative;
+}
+
+.dropdown-wrapper select.form-control {
+  padding-right: 30px; /* add space for the dropdown icon */
+}
+
+.dropdown-icon {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none; /* icon won't block clicks */
+  color: rgb(19, 18, 18);         
+}
+
+  

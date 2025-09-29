@@ -1,0 +1,61 @@
+<div class="d-flex flex-column min-vh-100 bg-dark text-white" id="app-container">
+  <!-- Header -->
+  <header class="d-flex justify-content-between align-items-center p-3 border-bottom border-success bg-dark" id="header">
+    <div class="d-flex align-items-center" id="logo-container">
+      <img src="assets/LOGO.png" alt="Logo" class="logo-img" id="logo-img">
+      <h4 class="text-white mb-0 ms-2" id="app-title">Task Tracker</h4>
+    </div>
+
+    <!-- Profile Dropdown -->
+    <div class="dropdown" id="profile-dropdown-container">
+      <button 
+        class="btn btn-outline-light btn-sm dropdown-toggle d-flex align-items-center"
+        type="button" 
+        id="profileDropdownBtn" 
+        data-bs-toggle="dropdown" 
+        aria-expanded="false">
+        <i class="bi bi-person-circle fs-5 me-2" id="profile-icon"></i>
+        <span id="profile-username">{{ userName }}</span>
+      </button>
+      <ul class="dropdown-menu dropdown-menu-end bg-dark text-white shadow" aria-labelledby="profileDropdownBtn" id="profile-dropdown-menu">
+        <li class="dropdown-item text-white" id="profile-dropdown-user">
+          <strong>User:</strong> {{ userName }}
+        </li>
+        <li class="dropdown-item text-white" id="profile-dropdown-email">
+          <strong>Email:</strong> {{ email }}
+        </li>
+        <li class="dropdown-item text-white" id="profile-dropdown-date">
+          <strong>Date:</strong> {{ date | date :'dd/MM/yyyy' }}
+        </li>
+        <li><hr class="dropdown-divider border-secondary" id="profile-dropdown-divider"></li>
+        <li>
+          <button class="dropdown-item text-danger" id="profile-logout-btn" (click)="logout()">Logout</button>
+        </li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="d-flex flex-grow-1" id="body-container">
+    <!-- Sidebar  -->
+    <nav class="sidebar bg p-3 border-end border-secondary" id="sidebar">
+      <ul class="nav flex-column" id="sidebar-nav">
+        <li class="nav-item mb-2">
+          <a routerLink="/user/dashboard" routerLinkActive="active" class="nav-link text-white" id="sidebar-link-dashboard">Dashboard</a>
+        </li>
+        <li class="nav-item mb-2">
+          <a routerLink="/user/user-tasks" routerLinkActive="active" class="nav-link text-white" id="sidebar-link-tasks">My Tasks</a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content flex-grow-1 p-4 overflow-auto" id="main-content">
+      <router-outlet id="router-outlet"></router-outlet>
+    </main>
+  </div>
+
+  <!-- Footer -->
+  <footer class="text-center p-1 border-top border-primary bg-dark" id="footer">
+    <small id="footer-text">&copy; 2025 Task Tracker. All rights reserved.</small>
+  </footer>
+</div>
